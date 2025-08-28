@@ -1,0 +1,139 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "gerente",
+      "password": "123",
+      "role": "gerente"
+    },
+    {
+      "id": 3,
+      "username": "func",
+      "password": "123",
+      "role": "funcionario"
+    }
+  ],
+  "recursos": [
+    {
+      "id": 1,
+      "nome": "Servidor Central",
+      "tipo": "Equipamento",
+      "status": "inativo",
+      "atualizado_em": "2025-08-28T17:34:42.842Z"
+    },
+    {
+      "id": 2,
+      "nome": "Câmera Externa",
+      "tipo": "Equipamento",
+      "status": "ativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 3,
+      "nome": "Sensor de Movimento",
+      "tipo": "Equipamento",
+      "status": "ativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 4,
+      "nome": "Porta Blindada",
+      "tipo": "Dispositivo",
+      "status": "inativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 5,
+      "nome": "Painel Solar",
+      "tipo": "Equipamento",
+      "status": "inativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 6,
+      "nome": "Gerador Reserva",
+      "tipo": "Equipamento",
+      "status": "ativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 7,
+      "nome": "Terminal de Controle",
+      "tipo": "Equipamento",
+      "status": "inativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 8,
+      "nome": "Drone Vigilância",
+      "tipo": "Equipamento",
+      "status": "ativo",
+      "atualizado_em": "2025-08-28T17:34:42.865Z"
+    },
+    {
+      "id": 9,
+      "nome": "Computador Principal",
+      "tipo": "Dispositivo",
+      "status": "manutencao",
+      "atualizado_em": "2025-08-28T17:34:42.866Z"
+    },
+    {
+      "id": 10,
+      "nome": "Sistema de Alarmes",
+      "tipo": "Dispositivo",
+      "status": "manutencao",
+      "atualizado_em": "2025-08-28T17:34:42.866Z"
+    },
+    {
+      "id": 11,
+      "nome": "Portão Automático",
+      "tipo": "Dispositivo",
+      "status": "inativo",
+      "atualizado_em": "2025-08-28T17:34:42.866Z"
+    },
+    {
+      "id": 12,
+      "nome": "Cofre Secreto",
+      "tipo": "Dispositivo",
+      "status": "manutencao",
+      "atualizado_em": "2025-08-28T17:34:42.866Z"
+    }
+  ],
+  "areas": [
+    {
+      "nome": "Laboratório",
+      "nivel": 3
+    },
+    {
+      "nome": "Centro de Vigilância",
+      "nivel": 2
+    },
+    {
+      "nome": "Garagem",
+      "nivel": 1
+    }
+  ],
+  "acessos": [
+    {
+      "usuarioId": 1,
+      "area": "Laboratório",
+      "dataHora": "2023-10-01T10:00:00Z"
+    },
+    {
+      "usuarioId": 2,
+      "area": "Centro de Vigilância",
+      "dataHora": "2023-10-01T11:00:00Z"
+    },
+    {
+      "usuarioId": 3,
+      "area": "Garagem",
+      "dataHora": "2023-10-01T12:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logs de Acesso - Wayne Industries</title>
+  <link rel="stylesheet" href="/logsAcessos/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="/logsAcessos/acessos.js" defer></script>
+</head>
+<body>
+  <div class="gotham-skyline"></div>
+  
+  <header class="wayne-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="batman-logo">🦇</div>
+        <div>
+          <h1>Wayne Industries</h1>
+          <span class="subtitle">Gotham Security</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="/dashboard" class="nav-link">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+        <a href="/recursos" class="nav-link">
+          <span class="nav-icon">🛡️</span>
+          Recursos
+        </a>
+        <a href="/acessos" class="nav-link active">
+          <span class="nav-icon">🔍</span>
+          Logs de Acesso
+        </a>
+        <a id="logout" href="#" class="nav-link logout">
+          <span class="nav-icon">🚪</span>
+          Sair
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Sistema de Monitoramento de Acesso</h1>
+      <p>Controle total de entrada e saída nas instalações Wayne</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card success">
+        <div class="stat-icon">✅</div>
+        <div class="stat-content">
+          <h3>156</h3>
+          <p>Acessos Autorizados</p>
+        </div>
+      </div>
+      <div class="stat-card danger">
+        <div class="stat-icon">❌</div>
+        <div class="stat-content">
+          <h3>12</h3>
+          <p>Tentativas Negadas</p>
+        </div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-content">
+          <h3>3</h3>
+          <p>Alertas de Segurança</p>
+        </div>
+      </div>
+      <div class="stat-card info">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+          <h3>24</h3>
+          <p>Usuários Ativos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-section">
+      <div class="filter-group">
+        <label for="userFilter">Filtrar por Usuário:</label>
+        <select id="userFilter" class="filter-select">
+          <option value="">Todos os usuários</option>
+          <option value="bruce.wayne">Bruce Wayne</option>
+          <option value="alfred.pennyworth">Alfred Pennyworth</option>
+          <option value="lucius.fox">Lucius Fox</option>
+          <option value="harvey.dent">Harvey Dent</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="statusFilter">Filtrar por Status:</label>
+        <select id="statusFilter" class="filter-select">
+          <option value="">Todos os status</option>
+          <option value="success">Sucesso</option>
+          <option value="fail">Falha</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="locationFilter">Filtrar por Local:</label>
+        <select id="locationFilter" class="filter-select">
+          <option value="">Todos os locais</option>
+          <option value="Batcaverna">Batcaverna</option>
+          <option value="Laboratório">Laboratório</option>
+          <option value="Centro de Vigilância">Centro de Vigilância</option>
+          <option value="Garagem">Garagem</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Access Logs Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Histórico de Acessos Recentes</h2>
+        <div class="table-actions">
+          <button class="btn-secondary" id="exportLogs">📥 Exportar</button>
+          <button class="btn-primary" id="refreshLogs">🔄 Atualizar</button>
+        </div>
+      </div>
+      
+      <div class="table-wrapper">
+        <table class="logs-table" id="logsTable">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Ação</th>
+              <th>Local</th>
+              <th>Status</th>
+              <th>Data/Hora</th>
+              <th>IP</th>
+              <th>Detalhes</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody">
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Live Activity Feed -->
+    <div class="activity-feed">
+      <h3>Atividade em Tempo Real</h3>
+      <div class="activity-list" id="activityList">
+        <div class="activity-item success">
+          <div class="activity-time">14:32</div>
+          <div class="activity-content">
+            <strong>Bruce Wayne</strong> acessou a Batcaverna
+          </div>
+        </div>
+        <div class="activity-item success">
+          <div class="activity-time">13:58</div>
+          <div class="activity-content">
+            <strong>Alfred Pennyworth</strong> entrou na Área Restrita 2
+          </div>
+        </div>
+        <div class="activity-item fail">
+          <div class="activity-time">13:12</div>
+          <div class="activity-content">
+            <strong>Harvey Dent</strong> tentativa de acesso negada
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wayne-footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <p>© 2025 Wayne Industries - Gotham City Security</p>
+        <p>Sistema de Monitoramento</p>
+      </div>
+      <div class="footer-right">
+        <span>🔒 Sistema Seguro</span>
+        <span>•</span>
+        <span>🛡️ Protegendo Gotham</span>
+        <span>•</span>
+        <span>⚡ Online</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for Details -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detalhes do Acesso</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Details will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+</body>
+</html>

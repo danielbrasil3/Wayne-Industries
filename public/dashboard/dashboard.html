@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wayne Industries - Gotham Security Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="/dashboard/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="gotham-skyline"></div>
+  
+  <header class="wayne-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="batman-logo">🦇</div>
+        <div>
+          <h1>Wayne Industries</h1>
+          <span class="subtitle">Gotham Security</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="/dashboard" class="nav-link active">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+        <a href="/recursos" class="nav-link">
+          <span class="nav-icon">🛡️</span>
+          Recursos
+        </a>
+        <a href="/acessos" class="nav-link">
+          <span class="nav-icon">🔍</span>
+          Logs de Acesso
+        </a>
+        <a id="logout" href="#" class="nav-link logout">
+          <span class="nav-icon">🚪</span>
+          Sair
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-grid">
+      <!-- Status Cards -->
+      <section class="status-cards">
+        <div class="card primary-card">
+          <div class="card-icon">🏢</div>
+          <div class="card-content">
+            <h3>Total de Recursos</h3>
+            <p class="card-number" id="totalRecursos">123</p>
+            <span class="card-status">Sistemas Ativos</span>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="card warning-card">
+          <div class="card-icon">⚠️</div>
+          <div class="card-content">
+            <h3>Em Manutenção</h3>
+            <p class="card-number" id="emManutencao">7</p>
+            <span class="card-status">Requer Atenção</span>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="card success-card">
+          <div class="card-icon">👥</div>
+          <div class="card-content">
+            <h3>Total de Acessos</h3>
+            <p class="card-number" id="totalAcessos">89</p>
+            <span class="card-status">Últimas 24h</span>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="card danger-card">
+          <div class="card-icon">🚨</div>
+          <div class="card-content">
+            <h3>Tentativas Negadas</h3>
+            <p class="card-number" id="negativas">4</p>
+            <span class="card-status">Ameaças Bloqueadas</span>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-section">
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>Acessos por Área</h3>
+            <div class="chart-controls">
+              <button class="chart-btn active">24h</button>
+              <button class="chart-btn">7d</button>
+              <button class="chart-btn">30d</button>
+            </div>
+          </div>
+          <div class="chart-content">
+            <div class="chart-placeholder">
+              <div class="chart-bars">
+                <div class="bar" style="height: 60%"><span>R&D</span></div>
+                <div class="bar" style="height: 80%"><span>Segurança</span></div>
+                <div class="bar" style="height: 45%"><span>Produção</span></div>
+                <div class="bar" style="height: 90%"><span>Executivo</span></div>
+                <div class="bar" style="height: 30%"><span>Visitantes</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>Status dos Recursos</h3>
+            <div class="status-indicator online"></div>
+          </div>
+          <div class="chart-content">
+            <div class="chart-placeholder">
+              <div class="donut-chart">
+                <div class="donut-center">
+                  <span class="donut-percentage"></span>
+                  <span class="donut-label"></span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <div class="legend-color active"></div>
+                  <span></span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color maintenance"></div>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+  <!-- Activity Feed removido -->
+    </div>
+  </main>
+
+  <footer class="wayne-footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <p>© 2025 Wayne Industries - Gotham City Security</p>
+        <p>Sistema de Monitoramento</p>
+      </div>
+      <div class="footer-right">
+        <span>🔒 Sistema Seguro</span>
+        <span>•</span>
+        <span>🛡️ Protegendo Gotham</span>
+        <span>•</span>
+        <span>⚡ Online</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

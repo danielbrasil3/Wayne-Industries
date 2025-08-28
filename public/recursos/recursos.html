@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Recursos - Wayne Industries</title>
+  <link rel="stylesheet" href="recursos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="gotham-skyline"></div>
+  
+  <header class="wayne-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="batman-logo">🦇</div>
+        <div>
+          <h1>Wayne Industries</h1>
+          <span class="subtitle">Gotham Security</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="/dashboard" class="nav-link">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+        <a href="/recursos" class="nav-link active">
+          <span class="nav-icon">🛡️</span>
+          Recursos
+        </a>
+        <a href="/acessos" class="nav-link">
+          <span class="nav-icon">🔍</span>
+          Logs de Acesso
+        </a>
+        <a id="logout" href="#" class="nav-link logout">
+          <span class="nav-icon">🚪</span>
+          Sair
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+      <section class="page-header">
+        <div class="header-info">
+          <h2 class="page-title">Gestão de Recursos</h2>
+          <p class="page-description">Monitore e gerencie equipamentos, veículos e dispositivos de segurança da empresa.</p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-card">
+            <div class="stat-number">15</div>
+            <div class="stat-label">Recursos Ativos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Em Manutenção</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions-section">
+
+        <button class="btn-primary">
+          <span class="btn-icon">➕</span>
+          Adicionar Recurso
+        </button>
+        <div class="filter-controls">
+          <select class="filter-select">
+            <option value="">Todos os Tipos</option>
+            <option value="equipamento">Equipamento</option>
+            <option value="veiculo">Veículo</option>
+            <option value="dispositivo">Dispositivo</option>
+          </select>
+          <select class="filter-select">
+            <option value="">Todos os Status</option>
+            <option value="ativo">Ativo</option>
+            <option value="manutencao">Em Manutenção</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="resources-section">
+        <div class="table-container">
+          <table class="resources-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Status</th>
+                <th>Última Atualização</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wayne-footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <p>© 2025 Wayne Industries - Gotham City Security</p>
+        <p>Sistema de Monitoramento</p>
+      </div>
+      <div class="footer-right">
+        <span>🔒 Sistema Seguro</span>
+        <span>•</span>
+        <span>🛡️ Protegendo Gotham</span>
+        <span>•</span>
+        <span>⚡ Online</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para Adicionar Recurso -->
+  <div id="addResourceModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Adicionar Novo Recurso</h3>
+        
+        <span class="modal-close">&times;</span>
+      </div>
+      <form id="addResourceForm" class="modal-form">
+        <div class="form-group">
+          <label for="addName">Nome do Recurso</label>
+          <input type="text" id="addName" name="nome" required>
+        </div>
+        <div class="form-group">
+          <label for="addType">Tipo</label>
+          <select id="addType" name="tipo" required>
+            <option value="">Selecione o tipo</option>
+            <option value="equipamento">Equipamento</option>
+            <option value="veiculo">Veículo</option>
+            <option value="dispositivo">Dispositivo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="addStatus">Status</label>
+          <select id="addStatus" name="status" required>
+            <option value="">Selecione o status</option>
+            <option value="ativo">Ativo</option>
+            <option value="manutencao">Em Manutenção</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">
+            <span class="btn-icon">💾</span>
+            Salvar Recurso
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Editar Recurso -->
+  <div id="editResourceModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Recurso</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <form id="editResourceForm" class="modal-form">
+        <input type="hidden" id="editId" name="id">
+        <div class="form-group">
+          <label for="editName">Nome do Recurso</label>
+          <input type="text" id="editName" name="nome" required>
+        </div>
+        <div class="form-group">
+          <label for="editType">Tipo</label>
+          <select id="editType" name="tipo" required>
+            <option value="">Selecione o tipo</option>
+            <option value="equipamento">Equipamento</option>
+            <option value="veiculo">Veículo</option>
+            <option value="dispositivo">Dispositivo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select id="editStatus" name="status" required>
+            <option value="">Selecione o status</option>
+            <option value="ativo">Ativo</option>
+            <option value="manutencao">Em Manutenção</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">
+            <span class="btn-icon">💾</span>
+            Atualizar Recurso
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação de Exclusão -->
+  <div id="deleteResourceModal" class="modal">
+    <div class="modal-content delete-modal">
+      <div class="modal-header">
+        <h3>Confirmar Exclusão</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="delete-icon">⚠️</div>
+        <p>Tem certeza que deseja remover o recurso:</p>
+        <p class="resource-name-delete" id="deleteResourceName"></p>
+        <p class="warning-text">Esta ação não pode ser desfeita.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary">Cancelar</button>
+        <button type="button" class="btn-danger" id="confirmDeleteBtn">
+          <span class="btn-icon">🗑️</span>
+          Confirmar Exclusão
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/recursos/recursos.js" defer></script>
+</body>
+</html>
